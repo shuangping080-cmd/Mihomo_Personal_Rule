@@ -1,0 +1,8 @@
+# apple-push — converted from https://raw.githubusercontent.com/LingJingMaster/Shadowrocket-Rules/099ff98126040059a8ea830248a76751eeaafe0c/ApplePush.list
+# commit/pinned URL verified against sources/lock.json
+# sha256: 078500e904a024b4efe3fb5c0637bf4271514ed5b91100feed98588e6564eae8  count: 4  verified: 2026-12-03
+payload:
+  - 'DOMAIN-SUFFIX,push.apple.com'
+  - 'DOMAIN-SUFFIX,gateway.push.apple.com'
+  - 'DOMAIN-SUFFIX,api.push.apple.com'
+  - 'DOMAIN-SUFFIX,sandbox.push.apple.com'
