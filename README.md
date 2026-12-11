@@ -4,7 +4,7 @@
 
 | 平台 | 配置 | 适用场景 |
 | --- | --- | --- |
-| Windows v1.2 | [verge-script.js](dist/verge-script.js) | Clash Verge Rev 日常使用 |
+| Windows v1.3 | [verge-script.js](dist/verge-script.js) | Clash Verge Rev 日常使用 |
 | Linux v1.0 | [linux.yaml](dist/linux.yaml) | 中国大陆服务器、多机场 |
 
 ## Windows · Clash Verge Rev
@@ -18,11 +18,11 @@
 | 国内 / PayPal | DIRECT |
 | AI | 美国 |
 | 海外通讯 | 香港 |
-| 香港金融 / 购物 / Spotify | DIRECT，可切换 |
+| 香港金融 / Spotify | DIRECT，可切换 |
 | 国际金融 | 新加坡稳定 |
-| 开发及其他海外服务 | 节点选择 |
+| 开发 / 购物 / 其他海外服务 | PROXY（全球自动） |
 
-订阅照常更新，规则每 24 小时刷新；仅配置结构变化时需要替换 JS。脚本保留当前生效订阅的节点及 DNS/TUN，不聚合未启用的订阅。
+订阅照常更新，规则每 24 小时刷新；仅配置结构变化时需要替换 JS。脚本保留当前生效订阅节点及 TUN 设置，统一 DNS，避免机场旧策略组和规则集引用冲突；不聚合未启用的订阅。共 15 个基础策略组，特殊订阅依赖组按需隐藏保留。提示节点从个人策略组过滤。升级后重新选择金融稳定节点；首次远程规则下载需要网络可用。
 
 ## Linux · Mihomo
 
