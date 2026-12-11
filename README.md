@@ -2,6 +2,8 @@
 
 由 [Shadowrocket_Personal_Rule](https://github.com/shuangping080-cmd/Shadowrocket_Personal_Rule)（v1.2.1）转换而来，保留原项目的模块化分流结构、规则顺序和默认出口，适配 Mihomo（Clash Meta）内核。
 
+上游同步基线：[c440fe1](https://github.com/shuangping080-cmd/Shadowrocket_Personal_Rule/commit/c440fe1878890e50edeb52b3d4e1623deba3a686)（2026-12-11，北京时间）。
+
 ## 使用说明
 
 1. **整个文件夹放到 Mihomo 客户端的配置目录下。** `config.yaml` 和 `rule-providers/` 必须在一起，rule-provider 的相对路径是按 Mihomo 的 home 目录解析的，只拷走 `config.yaml` 一个文件会报错。
@@ -18,6 +20,8 @@
 | 🤖 ChatGPT / Claude / Gemini | 🇺🇸 美国 |
 | 💬 Telegram / WhatsApp / Discord | 🇭🇰 香港 |
 | 🏦 ZA Bank / HSBC | DIRECT |
+| 💰 PayPal CN | DIRECT |
+| 🛍️ Amazon / eBay / Nike / Gymshark | DIRECT · 可手动选择地区 |
 | 💳 Wise / Binance / TradingView | 🇸🇬 新加坡 · 稳定 |
 | 🎵 Spotify | DIRECT |
 | 🧠 Apple Intelligence / Siri AI | 🇺🇸 美国 |

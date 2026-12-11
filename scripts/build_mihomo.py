@@ -182,6 +182,7 @@ BUSINESS_GROUPS = [
     ("social-hk", "💬 海外通讯", "select", ["🇭🇰 香港节点"]),
     ("finance-hk", "🏦 香港金融", "select", ["DIRECT", "🇭🇰 香港 · 稳定"]),
     ("finance-global", "💳 国际金融", "select", ["🇸🇬 新加坡 · 稳定", "DIRECT"]),
+    ("shopping", "🛍️ 海外购物", "select", ["DIRECT", "🇭🇰 香港 · 稳定", "🇺🇸 美国 · 稳定", "🇸🇬 新加坡 · 稳定", "🇯🇵 日本节点", "🇬🇧 英国节点", "🚀 节点选择"]),
     ("spotify-v1", "🎵 Spotify", "select", ["DIRECT", "🇭🇰 香港节点"]),
     ("apple-special", "🧠 苹果智能", "select",
      ["🇺🇸 美国节点", "🚀 节点选择", "🌐 全部节点", "DIRECT", "REJECT"]),
