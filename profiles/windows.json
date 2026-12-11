@@ -14,6 +14,25 @@
       ]
     },
     {
+      "name": "🌐 GLOBAL-AUTO",
+      "type": "url-test",
+      "url": "https://www.gstatic.com/generate_204",
+      "interval": 600,
+      "tolerance": 50,
+      "timeout": 5000,
+      "lazy": true,
+      "include-all": true,
+      "exclude-filter": "(?i)(剩余流量|流量剩余|剩余套餐|距离下次重置|套餐到期|到期时间|订阅到期|官网[：:]|官方网址|重置剩余|remaining traffic|traffic left|expire date|expiration date|subscription expires)",
+      "empty-fallback": "REJECT"
+    },
+    {
+      "name": "🌐 GLOBAL-MANUAL",
+      "type": "select",
+      "include-all": true,
+      "empty-fallback": "REJECT",
+      "exclude-filter": "(?i)(剩余流量|流量剩余|剩余套餐|距离下次重置|套餐到期|到期时间|订阅到期|官网[：:]|官方网址|重置剩余|remaining traffic|traffic left|expire date|expiration date|subscription expires)"
+    },
+    {
       "name": "🤖 AI",
       "type": "select",
       "proxies": [
@@ -140,25 +159,6 @@
       "lazy": true,
       "include-all": true,
       "filter": "(?i)(?:🇯🇵|Japan|Japanese|Tokyo|Osaka|Kyoto|Yokohama|Nagoya|Fukuoka|Sapporo|Okinawa|日本|东京|大阪|京都|横滨|名古屋|福冈|札幌|冲绳|\\bJP\\b)",
-      "empty-fallback": "REJECT",
-      "exclude-filter": "(?i)(剩余流量|流量剩余|剩余套餐|距离下次重置|套餐到期|到期时间|订阅到期|官网[：:]|官方网址|重置剩余|remaining traffic|traffic left|expire date|expiration date|subscription expires)"
-    },
-    {
-      "name": "🌐 GLOBAL-AUTO",
-      "type": "url-test",
-      "url": "https://www.gstatic.com/generate_204",
-      "interval": 600,
-      "tolerance": 50,
-      "timeout": 5000,
-      "lazy": true,
-      "include-all": true,
-      "exclude-filter": "(?i)(剩余流量|流量剩余|剩余套餐|距离下次重置|套餐到期|到期时间|订阅到期|官网[：:]|官方网址|重置剩余|remaining traffic|traffic left|expire date|expiration date|subscription expires)",
-      "empty-fallback": "REJECT"
-    },
-    {
-      "name": "🌐 GLOBAL-MANUAL",
-      "type": "select",
-      "include-all": true,
       "empty-fallback": "REJECT",
       "exclude-filter": "(?i)(剩余流量|流量剩余|剩余套餐|距离下次重置|套餐到期|到期时间|订阅到期|官网[：:]|官方网址|重置剩余|remaining traffic|traffic left|expire date|expiration date|subscription expires)"
     }
