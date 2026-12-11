@@ -11,17 +11,32 @@ ROOT = Path(__file__).resolve().parent.parent
 def merge(base, private):
     allowed = {"proxies", "proxy-providers"}
     if not isinstance(private, dict) or set(private) - allowed:
-        raise ValueError("subscriptions.yaml may contain only proxies and proxy-providers")
+        raise ValueError("providers.yaml may contain only proxies and proxy-providers")
     if not isinstance(private.get("proxies", []), list) or not isinstance(private.get("proxy-providers", {}), dict):
         raise ValueError("Invalid node source format")
     if not private.get("proxies") and not private.get("proxy-providers"):
         raise ValueError("Add at least one proxy or provider")
+    paths = set()
+    for name, provider in private.get("proxy-providers", {}).items():
+        if not isinstance(provider, dict):
+            raise ValueError(f"Invalid provider: {name}")
+        if name in {g["name"] for g in base.get("proxy-groups", [])}:
+            raise ValueError(f"Provider name conflicts with a policy group: {name}")
+        url = provider.get("url", "")
+        if provider.get("type") == "http" and (not isinstance(url, str) or not url or "example.com/replace-with" in url):
+            raise ValueError(f"Fill subscription URL for {name}")
+        path = provider.get("path")
+        if path:
+            normalized = os.path.normpath(path)
+            if normalized in paths:
+                raise ValueError(f"Duplicate provider path: {path}")
+            paths.add(normalized)
     return {**base, **private}
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
-    p.add_argument("--base", type=Path, default=ROOT / "config.yaml")
-    p.add_argument("--subscriptions", type=Path, required=True)
+    p.add_argument("--base", type=Path, default=ROOT / "dist/linux.yaml")
+    p.add_argument("--providers", "--subscriptions", dest="subscriptions", type=Path, required=True)
     p.add_argument("--out", type=Path, required=True)
     a = p.parse_args()
     if a.out.resolve() in {a.base.resolve(), a.subscriptions.resolve()}:

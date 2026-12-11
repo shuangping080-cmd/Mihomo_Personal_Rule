@@ -1,0 +1,111 @@
+# Linux CN Server v1.0 — merge with private providers.yaml.
+mixed-port: 7890
+bind-address: 127.0.0.1
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: false
+external-controller: 127.0.0.1:9090
+unified-delay: true
+tcp-concurrent: true
+profile:
+  store-selected: true
+  store-fake-ip: false
+tun:
+  enable: false
+dns:
+  enable: false
+
+proxies: []
+proxy-providers: {}
+
+proxy-groups:
+  - name: AI
+    type: select
+    proxies: [US-AUTO, US-MANUAL, GLOBAL-AUTO]
+  - name: PROXY
+    type: select
+    proxies: [JP-AUTO, JP-MANUAL, GLOBAL-AUTO]
+  - name: US-AUTO
+    type: url-test
+    include-all: true
+    filter: '(?i)(?:🇺🇸|美国|美西|美东|沪美|United[ _-]?States|America|(?:\bUSA\b|\bUS\b)|洛杉矶|西雅图|芝加哥|纽约|凤凰城)'
+    url: https://www.gstatic.com/generate_204
+    interval: 900
+    tolerance: 100
+    timeout: 5000
+    lazy: true
+    empty-fallback: REJECT
+  - name: US-MANUAL
+    type: select
+    include-all: true
+    filter: '(?i)(?:🇺🇸|美国|美西|美东|沪美|United[ _-]?States|America|(?:\bUSA\b|\bUS\b)|洛杉矶|西雅图|芝加哥|纽约|凤凰城)'
+    empty-fallback: REJECT
+  - name: JP-AUTO
+    type: url-test
+    include-all: true
+    filter: '(?i)(?:🇯🇵|Japan|Japanese|Tokyo|Osaka|Kyoto|Yokohama|Nagoya|Fukuoka|Sapporo|Okinawa|日本|东京|大阪|京都|横滨|名古屋|福冈|札幌|冲绳|\bJP\b)'
+    url: https://www.gstatic.com/generate_204
+    interval: 900
+    tolerance: 100
+    timeout: 5000
+    lazy: true
+    empty-fallback: REJECT
+  - name: JP-MANUAL
+    type: select
+    include-all: true
+    filter: '(?i)(?:🇯🇵|Japan|Japanese|Tokyo|Osaka|Kyoto|Yokohama|Nagoya|Fukuoka|Sapporo|Okinawa|日本|东京|大阪|京都|横滨|名古屋|福冈|札幌|冲绳|\bJP\b)'
+    empty-fallback: REJECT
+  - name: GLOBAL-AUTO
+    type: url-test
+    include-all: true
+    url: https://www.gstatic.com/generate_204
+    interval: 900
+    tolerance: 100
+    timeout: 5000
+    lazy: true
+    empty-fallback: REJECT
+
+rule-providers:
+  ai:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/shuangping080-cmd/Mihomo_Personal_Rule/main/rule-providers/linux/ai.yaml
+    path: ./rule-providers/linux/ai.yaml
+    interval: 86400
+    proxy: PROXY
+  direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/shuangping080-cmd/Mihomo_Personal_Rule/main/rule-providers/linux/direct.yaml
+    path: ./rule-providers/linux/direct.yaml
+    interval: 86400
+    proxy: PROXY
+  china:
+    type: http
+    behavior: domain
+    format: yaml
+    url: https://raw.githubusercontent.com/shuangping080-cmd/Mihomo_Personal_Rule/main/rule-providers/china.yaml
+    path: ./rule-providers/china.yaml
+    interval: 86400
+    proxy: PROXY
+
+rules:
+  - DOMAIN,localhost,DIRECT
+  - DOMAIN-SUFFIX,local,DIRECT
+  - IP-CIDR,127.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,10.0.0.0/8,DIRECT,no-resolve
+  - IP-CIDR,172.16.0.0/12,DIRECT,no-resolve
+  - IP-CIDR,192.168.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,169.254.0.0/16,DIRECT,no-resolve
+  - IP-CIDR,100.64.0.0/10,DIRECT,no-resolve
+  - IP-CIDR6,::1/128,DIRECT,no-resolve
+  - IP-CIDR6,fc00::/7,DIRECT,no-resolve
+  - IP-CIDR6,fe80::/10,DIRECT,no-resolve
+  - RULE-SET,ai,AI
+  - RULE-SET,direct,DIRECT
+  - RULE-SET,china,DIRECT
+  - GEOIP,CN,DIRECT
+  - MATCH,PROXY

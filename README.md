@@ -1,58 +1,83 @@
 # Mihomo Personal Rules
 
-面向 Windows、Linux、Android 的 Mihomo 分流项目，独立于 iPhone Shadowrocket 维护。订阅与规则独立更新。
+轻量、模块化的 Mihomo 分流配置。订阅自行提供，规则自动更新。
 
-历史转换基线（Linux 配置）： [c440fe1](https://github.com/shuangping080-cmd/Shadowrocket_Personal_Rule/commit/c440fe1878890e50edeb52b3d4e1623deba3a686)
+| 平台 | 配置 | 适用场景 |
+| --- | --- | --- |
+| Windows v1.2 | [verge-script.js](dist/verge-script.js) | Clash Verge Rev 日常使用 |
+| Linux v1.0 | [linux.yaml](dist/linux.yaml) | 中国大陆服务器、多机场 |
 
 ## Windows · Clash Verge Rev
 
-1. 正常导入并启用机场订阅。
-2. 打开全局扩展脚本（或当前订阅的扩展脚本），复制 [verge-script.js](dist/verge-script.js) 全部内容并保存。
-3. 查看代理页面：全部节点、地区自动测速、金融稳定组。
-4. 首次升级到 Windows v1.2 时替换一次 JS；之后订阅照常更新，已有远程规则集每 24 小时自动刷新。仅策略组、测速参数、规则集引用或优先级变化时需要重新导入 JS。
-
-脚本保留当前订阅的 proxies、proxy-providers 和 DNS/TUN 设置，替换策略组与分流规则；远程规则集由内核每日更新。不会自动读取其他未启用的订阅；多机场使用包含多个 proxy-providers 的主配置。原订阅若有依赖旧策略组的 dialer-proxy 等特殊设置，需要自行适配。
-
-Windows 专项：删除 Apple 策略组与规则集，新增开发服务；AI 美国优先、Spotify 多地区可选、WebRTC 默认代理。地区测速 600 秒、50 ms 容差、5000 ms 超时、lazy，空自动组 REJECT。DNS/TUN 保留订阅设置。已有稳定组选项需手动确认；已有 WebRTC 选择可能被客户端缓存。
-
-Windows 配置源：`profiles/windows.json`，独立于 Linux 配置生成。业务规则维护在 `rule-providers/windows/`，所有远程规则集 interval=86400。局域网、WebRTC、GEOIP、MATCH 保留在 JS；Telegram IP 单独使用 ipcidr 规则集并保留 no-resolve。首次加载需能访问 GitHub Raw；更新失败时应检查客户端规则集状态，不保证首次离线可用。
-
-## Linux / 原生 Mihomo
-
-安装 Python 3.10+ 和 PyYAML（建议虚拟环境），克隆仓库。将 [订阅模板](templates/subscriptions.yaml) 复制到仓库外的私有目录并填写订阅 URL。
-
-```bash
-python -m pip install PyYAML
-python scripts/merge_config.py --subscriptions ~/.config/mihomo/subscriptions.yaml --out ~/.config/mihomo/config.yaml
-cp -r rule-providers ~/.config/mihomo/
-mihomo -t -d ~/.config/mihomo
-```
-
-更新规则：git pull 后重新运行合并与复制命令，检查通过后重载内核。订阅由 provider 独立定时刷新，私有订阅文件不受覆盖。配置目录应限制访问权限；不要提交真实订阅地址。也可直接使用根目录 config.yaml 并自行配置节点。
-
-首次使用需手动选择香港、新加坡、美国稳定组，默认 REJECT。TUN、DNS 根据运行环境调整。
-
-## Linux 配置分流速览
-
+1. 导入并启用机场订阅。
+2. 复制 [最新版 JS](https://raw.githubusercontent.com/shuangping080-cmd/Mihomo_Personal_Rule/main/dist/verge-script.js) 内容到「全局扩展脚本」，保存并应用。
+3. 在代理页面选择节点；首次使用需手动设置金融稳定组。
 
 | 服务 | 默认出口 |
 | --- | --- |
-| 🏠 国内服务 | DIRECT |
-| 🤖 ChatGPT / Claude / Gemini | 🇺🇸 美国 |
-| 💬 Telegram / WhatsApp / Discord | 🇭🇰 香港 |
-| 🏦 ZA Bank / HSBC | DIRECT |
-| 💰 PayPal CN | DIRECT |
-| 🛍️ Amazon / eBay / Nike / Gymshark | DIRECT · 可手动选择地区 |
-| 💳 Wise / Binance / TradingView | 🇸🇬 新加坡 · 稳定 |
-| 🎵 Spotify | DIRECT |
-| 🧠 Apple Intelligence / Siri AI | 🇺🇸 美国 |
-| 🍏 Apple 普通服务 | DIRECT |
-| 🍎 Apple 推送 | 节点选择 |
-| 🎬 YouTube / Netflix / X 等 | 节点选择 |
-| 🛡️ WebRTC 隐私 | REJECT（指定 STUN UDP 端口） |
+| 国内 / PayPal | DIRECT |
+| AI | 美国 |
+| 海外通讯 | 香港 |
+| 香港金融 / 购物 / Spotify | DIRECT，可切换 |
+| 国际金融 | 新加坡稳定 |
+| 开发及其他海外服务 | 节点选择 |
 
-## 维护规则
+订阅照常更新，规则每 24 小时刷新；仅配置结构变化时需要替换 JS。脚本保留当前生效订阅的节点及 DNS/TUN，不聚合未启用的订阅。
 
-Windows：已有模块新增域名/IP 时直接编辑对应 `rule-providers/windows/*.yaml`，无需重新生成 JS。修改配置结构时编辑 `profiles/windows.json` 并运行 `python scripts/build_verge.py`。Linux：现有 `config.yaml` 独立维护，历史转换脚本暂保留，不用于 Windows 构建。Android 尚未实测。
+## Linux · Mihomo
 
-提交生成后的 config.yaml、rule-providers/ 和 dist/verge-script.js。Apple USER-AGENT 规则因内核不支持而省略；地区识别使用 RE2。
+| 服务 | 默认出口 |
+| --- | --- |
+| 国内 / 国内镜像源 / 局域网 | DIRECT |
+| 海外 AI | AI → US-AUTO |
+| 其他海外服务（GitHub、Docker、Telegram 等） | PROXY → JP-AUTO |
+
+AI、PROXY 均支持对应地区手动选择或 GLOBAL-AUTO（全部节点测速）。兜底需手动切换，不是自动故障转移。
+
+**首次使用**（需要 Mihomo、Git、Python 3.10+，Ubuntu/Debian 可先安装 python3-venv）：
+
+```bash
+git clone https://github.com/shuangping080-cmd/Mihomo_Personal_Rule.git
+cd Mihomo_Personal_Rule
+python3 -m venv .venv
+.venv/bin/pip install PyYAML
+mkdir -p ~/.config/mihomo/rule-providers/linux
+chmod 700 ~/.config/mihomo
+cp -n templates/providers.yaml ~/.config/mihomo/providers.yaml
+chmod 600 ~/.config/mihomo/providers.yaml
+nano ~/.config/mihomo/providers.yaml
+```
+
+填写自己的订阅 URL。多个机场复制 provider 块，使用不同名称、路径及前缀。
+
+```bash
+cp -n rule-providers/linux/*.yaml ~/.config/mihomo/rule-providers/linux/
+cp -n rule-providers/china.yaml ~/.config/mihomo/rule-providers/
+.venv/bin/python scripts/merge_config.py --providers ~/.config/mihomo/providers.yaml --out ~/.config/mihomo/config.next.yaml
+mihomo -t -d ~/.config/mihomo -f ~/.config/mihomo/config.next.yaml
+```
+
+校验成功后，先备份已有 config.yaml，再执行：
+
+```bash
+mv ~/.config/mihomo/config.next.yaml ~/.config/mihomo/config.yaml
+mihomo -d ~/.config/mihomo
+```
+
+已有 systemd 服务时，按原方式重载或重启，不要重复启动。
+
+默认代理地址为 `http://127.0.0.1:7890`，不接管系统 DNS 或路由。Docker 和 systemd 应用需单独设置代理。控制器仅监听本机 9090，可用兼容面板切换策略。
+
+**更新**：订阅每 12 小时，规则每 24 小时。配置结构或订阅地址变更时，更新本地文件、重新合并、校验并重载。首次启动需订阅和 GeoIP 数据库可用；规则集经 PROXY 下载。请勿公开私有订阅或运行配置。
+
+## 目录
+
+```text
+dist/                 Windows JS / Linux YAML
+rule-providers/        Windows / Linux 规则集
+profiles/              Windows 构建源
+templates/             私有订阅模板
+scripts/               构建与配置合并
+```
+
+Windows、Linux 独立维护，共用国内通用规则 china.yaml。Windows 结构变更后运行 `python scripts/build_verge.py`。根目录 config.yaml 是 Linux 兼容副本；旧 Apple 规则文件仅保留旧链接兼容性。Android 暂未专项适配。

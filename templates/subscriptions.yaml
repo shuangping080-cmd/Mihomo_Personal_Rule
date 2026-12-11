@@ -1,13 +1,30 @@
-# Copy outside the public repo; never commit actual subscription URLs.
+# Copy outside the repo; keep subscription URLs private.
+# Uncomment Airport-B or copy a block to add providers.
 proxies: []
 proxy-providers:
   Airport-A:
     type: http
-    url: "https://example.com/replace-with-your-subscription"
+    url: "https://example.com/replace-with-subscription-a"
     path: ./providers/airport-a.yaml
-    interval: 3600
+    interval: 43200
+    override:
+      additional-prefix: "[A] "
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
-      interval: 600
-  # Add other providers with unique names and paths.
+      interval: 1800
+      timeout: 5000
+      lazy: true
+  # Airport-B:
+  #   type: http
+  #   url: "https://example.com/replace-with-subscription-b"
+  #   path: ./providers/airport-b.yaml
+  #   interval: 43200
+  #   override:
+  #     additional-prefix: "[B] "
+  #   health-check:
+  #     enable: true
+  #     url: https://www.gstatic.com/generate_204
+  #     interval: 1800
+  #     timeout: 5000
+  #     lazy: true
