@@ -1,8 +1,8 @@
 # Mihomo Personal Rules
 
-与 Shadowrocket 共用分流规则，订阅与规则独立维护。
+面向 Windows、Linux、Android 的 Mihomo 分流项目，独立于 iPhone Shadowrocket 维护。订阅与规则独立更新。
 
-上游基线： [c440fe1](https://github.com/shuangping080-cmd/Shadowrocket_Personal_Rule/commit/c440fe1878890e50edeb52b3d4e1623deba3a686)
+历史转换基线（Linux 配置）： [c440fe1](https://github.com/shuangping080-cmd/Shadowrocket_Personal_Rule/commit/c440fe1878890e50edeb52b3d4e1623deba3a686)
 
 ## Windows · Clash Verge Rev
 
@@ -12,6 +12,10 @@
 4. 订阅按原方式更新；规则更新时重新复制最新版脚本（客户端若支持远程脚本独立更新，可使用该功能）。
 
 脚本保留当前订阅的 proxies、proxy-providers 和 DNS/TUN 设置，替换策略组与分流规则；远程规则集由内核每日更新。不会自动读取其他未启用的订阅；多机场使用包含多个 proxy-providers 的主配置。原订阅若有依赖旧策略组的 dialer-proxy 等特殊设置，需要自行适配。
+
+Windows 专项：删除 Apple 策略组与规则集，新增开发服务；AI 美国优先、Spotify 多地区可选、WebRTC 默认代理。地区测速 600 秒、50 ms 容差、5000 ms 超时、lazy，空自动组 REJECT。DNS/TUN 保留订阅设置。已有稳定组选项需手动确认；已有 WebRTC 选择可能被客户端缓存。
+
+Windows 配置源：`profiles/windows.json`，独立于 Linux 配置生成。
 
 ## Linux / 原生 Mihomo
 
@@ -28,7 +32,7 @@ mihomo -t -d ~/.config/mihomo
 
 首次使用需手动选择香港、新加坡、美国稳定组，默认 REJECT。TUN、DNS 根据运行环境调整。
 
-## 分流速览
+## Linux 配置分流速览
 
 
 | 服务 | 默认出口 |
@@ -49,9 +53,6 @@ mihomo -t -d ~/.config/mihomo
 
 ## 维护规则
 
-```bash
-python scripts/build_mihomo.py --repo /path/to/Shadowrocket_Personal_Rule
-python scripts/build_verge.py
-```
+Windows：编辑 `profiles/windows.json` 后运行 `python scripts/build_verge.py`。Linux：现有 `config.yaml` 独立维护，历史转换脚本暂保留，不用于 Windows 构建。Android 尚未实测。
 
 提交生成后的 config.yaml、rule-providers/ 和 dist/verge-script.js。Apple USER-AGENT 规则因内核不支持而省略；地区识别使用 RE2。
