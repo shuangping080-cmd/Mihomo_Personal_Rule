@@ -1,0 +1,13 @@
+# Copy outside the public repo; never commit actual subscription URLs.
+proxies: []
+proxy-providers:
+  Airport-A:
+    type: http
+    url: "https://example.com/replace-with-your-subscription"
+    path: ./providers/airport-a.yaml
+    interval: 3600
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 600
+  # Add other providers with unique names and paths.

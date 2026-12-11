@@ -1,0 +1,6 @@
+subscriptions.yaml
+!templates/subscriptions.yaml
+providers/
+*.local.yaml
+__pycache__/
+.venv/
