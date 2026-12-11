@@ -1,0 +1,8 @@
+payload:
+  - 'DOMAIN-SUFFIX,paypal.com'
+  - 'DOMAIN-SUFFIX,paypal.me'
+  - 'DOMAIN-SUFFIX,paypal.biz'
+  - 'DOMAIN-SUFFIX,paypalobjects.com'
+  - 'DOMAIN,paypal.go.link'
+  - 'DOMAIN-SUFFIX,paypal.cn'
+  - 'DOMAIN-SUFFIX,paypal.com.cn'

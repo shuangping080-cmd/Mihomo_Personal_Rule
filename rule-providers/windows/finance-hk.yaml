@@ -1,0 +1,9 @@
+payload:
+  - 'DOMAIN-SUFFIX,za.group'
+  - 'DOMAIN-SUFFIX,group.za.bank'
+  - 'DOMAIN,zabank.onelink.me'
+  - 'DOMAIN-SUFFIX,hsbc.com.hk'
+  - 'DOMAIN-SUFFIX,octopus.com.hk'
+  - 'DOMAIN-SUFFIX,zainvest.group'
+  - 'DOMAIN-SUFFIX,zajourney.com'
+  - 'DOMAIN,hsbc.edge.sdk.awswaf.com'
