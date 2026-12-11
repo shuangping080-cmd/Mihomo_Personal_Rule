@@ -13,26 +13,29 @@
 2. 复制 [最新版 JS](https://raw.githubusercontent.com/shuangping080-cmd/Mihomo_Personal_Rule/main/dist/verge-script.js) 内容到「全局扩展脚本」，保存并应用。
 3. 在代理页面选择节点；首次使用需手动设置金融稳定组。
 
-| 服务 | 默认出口 |
-| --- | --- |
-| 国内 / PayPal | DIRECT |
-| AI | 美国 |
-| 海外通讯 | 香港 |
-| 香港金融 / Spotify | DIRECT，可切换 |
-| 国际金融 | 新加坡稳定 |
-| 开发 / 购物 / 其他海外服务 | PROXY（全球自动） |
+| 服务 | 策略组 | 默认出口 |
+| --- | --- | --- |
+| 国内服务 / PayPal / Windows Update | — | DIRECT |
+| ChatGPT / Claude / Gemini / Codex | AI | US-AUTO |
+| Telegram / WhatsApp / Instagram | SOCIAL | HK-AUTO |
+| ZA Bank / HSBC | HK-FINANCE | DIRECT |
+| Wise / Binance / TradingView | GLOBAL-FINANCE | SG-MANUAL |
+| Spotify | SPOTIFY | DIRECT |
+| 开发 / 购物 / 其他海外服务 | PROXY | GLOBAL-AUTO |
 
-订阅照常更新，规则每 24 小时刷新；仅配置结构变化时需要替换 JS。脚本保留当前生效订阅节点及 TUN 设置，统一 DNS，避免机场旧策略组和规则集引用冲突；不聚合未启用的订阅。共 15 个基础策略组，特殊订阅依赖组按需隐藏保留。提示节点从个人策略组过滤。升级后重新选择金融稳定节点；首次远程规则下载需要网络可用。
+**节点选择（共 15 个基础策略组）**：GLOBAL-AUTO / GLOBAL-MANUAL 覆盖全部地区；HK / US / SG 支持自动及手动选择，JP 支持自动测速。升级后需重新选择金融稳定节点（初始 REJECT）。
+
+订阅照常更新，规则每 24 小时刷新；仅配置结构变化时需替换 JS。保留当前订阅节点及 TUN，统一 DNS；必要的订阅依赖组按需隐藏保留。不聚合未启用订阅，首次规则下载需网络可用。
 
 ## Linux · Mihomo
 
-| 服务 | 默认出口 |
-| --- | --- |
-| 国内 / 国内镜像源 / 局域网 | DIRECT |
-| 海外 AI | AI → US-AUTO |
-| 其他海外服务（GitHub、Docker、Telegram 等） | PROXY → JP-AUTO |
+| 服务 | 策略组 | 默认出口 |
+| --- | --- | --- |
+| 国内服务 / 国内镜像源 / 局域网 | — | DIRECT |
+| 海外 AI | AI | US-AUTO |
+| 其他海外服务（GitHub、Docker、Telegram、海外软件源等） | PROXY | JP-AUTO |
 
-AI、PROXY 均支持对应地区手动选择或 GLOBAL-AUTO（全部节点测速）。兜底需手动切换，不是自动故障转移。
+**节点选择（共 7 个策略组）**：AI 可选 US-AUTO / US-MANUAL，PROXY 可选 JP-AUTO / JP-MANUAL，两者均可手动切换 GLOBAL-AUTO（全部节点测速，非自动故障转移）。
 
 **首次使用**（需要 Mihomo、Git、Python 3.10+，Ubuntu/Debian 可先安装 python3-venv）：
 
